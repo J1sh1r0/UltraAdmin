@@ -1,7 +1,6 @@
 export default defineNuxtRouteMiddleware((to, from) => {
-  const token = useCookie('token') // token JWT guardado en cookie httpOnly
-
-  if (!token.value) {
+  const user = useCookie('user')
+  if (!user.value) {
     return navigateTo('/login')
   }
 })
