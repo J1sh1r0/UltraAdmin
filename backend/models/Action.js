@@ -5,7 +5,7 @@ const actionSchema = new mongoose.Schema({
   tipo: String,
   fecha: Date,
   comentario: String,
-  imagenes: [String] // Array de rutas o URLs de imágenes
+  imagenes: [String] // Array de rutas o URLs
 })
 
 module.exports = mongoose.model('Action', actionSchema)
