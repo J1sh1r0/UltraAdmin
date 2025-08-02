@@ -1,26 +1,36 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import axios from 'axios'
+import Dialog from 'primevue/dialog'
 
-// Datos de ejemplo (más adelante conectarás con backend)
-const acciones = ref([
-  {
-    tecnico: 'Adrián Pérez',
-    descripcion: 'Instalación completada',
-    fecha: '2025-07-31',
-    evidencia: null
-  },
-  {
-    tecnico: 'Luis Herrera',
-    descripcion: 'Cambio de router',
-    fecha: '2025-07-30',
-    evidencia: null
+const acciones = ref([])
+const mostrarModal = ref(false)
+const imagenesActuales = ref<string[]>([])
+
+const obtenerAcciones = async () => {
+  try {
+    const res = await axios.get('http://localhost:3000/api/actions')
+    acciones.value = res.data
+  } catch (error) {
+    console.error('Error al obtener acciones:', error)
   }
-])
+}
+
+const verImagenes = (imagenes: string[]) => {
+  imagenesActuales.value = imagenes
+  mostrarModal.value = true
+}
+
+onMounted(() => {
+  obtenerAcciones()
+})
 </script>
 
 <template>
-  <div class="p-card p-4">
-    <h1 class="p-text-secondary p-text-bold p-text-2xl mb-4">Acciones registradas</h1>
+  <div class="p-card p-4 shadow-4 border-round-xl animate__animated animate__fadeInUp">
+    <h1 class="text-2xl font-semibold mb-4 flex items-center gap-2 text-primary">
+      <i class="pi pi-list"></i> Acciones registradas
+    </h1>
 
     <DataTable
       :value="acciones"
@@ -31,24 +41,50 @@ const acciones = ref([
       class="p-datatable-sm"
     >
       <Column field="tecnico" header="Técnico" />
-      <Column field="descripcion" header="Descripción" />
-      <Column field="fecha" header="Fecha" />
+      <Column field="tipo" header="Descripción" />
+      <Column field="fecha" header="Fecha">
+        <template #body="{ data }">
+          {{ new Date(data.fecha).toLocaleDateString() }}
+        </template>
+      </Column>
       <Column header="Evidencia">
-        <template #body>
-          <div
-            class="p-2 border-1 surface-border border-round-sm text-sm text-secondary flex align-items-center justify-content-center"
-            style="width: 100px; height: 60px"
-          >
-            Imagen
-          </div>
+        <template #body="{ data }">
+          <Button
+            v-if="data.imagenes && data.imagenes.length"
+            label="Ver"
+            icon="pi pi-images"
+            severity="info"
+            size="small"
+            @click="verImagenes(data.imagenes)"
+            class="shadow-2 hover:shadow-4 transition-all duration-200"
+          />
+          <span v-else class="text-secondary">—</span>
         </template>
       </Column>
     </DataTable>
+
+    <Dialog v-model:visible="mostrarModal" header="Evidencias" modal :style="{ width: '50vw' }">
+      <div v-if="imagenesActuales.length" class="flex flex-wrap gap-3 justify-center">
+        <img
+          v-for="(img, i) in imagenesActuales"
+          :key="i"
+          :src="img"
+          class="evidencia-img hover:shadow-4 transition-shadow duration-200"
+          alt="Evidencia"
+        />
+      </div>
+      <div v-else class="text-secondary text-center">No hay imágenes</div>
+    </Dialog>
   </div>
 </template>
 
 <style scoped>
-/* Scroll horizontal personalizado para tabla */
+.evidencia-img {
+  width: 160px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
 .p-datatable-wrapper::-webkit-scrollbar {
   height: 6px;
 }
@@ -57,3 +93,4 @@ const acciones = ref([
   border-radius: 6px;
 }
 </style>
+ s

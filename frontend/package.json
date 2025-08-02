@@ -16,6 +16,8 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "animate.css": "^4.1.1",
+    "axios": "^1.11.0",
     "element-plus": "^2.10.4",
     "pinia": "^3.0.3",
     "primeflex": "^4.0.0",
@@ -26,6 +28,7 @@
   },
   "devDependencies": {
     "@tsconfig/node22": "^22.0.2",
+    "@types/axios": "^0.9.36",
     "@types/node": "^22.16.5",
     "@vitejs/plugin-vue": "^6.0.1",
     "@vue/eslint-config-prettier": "^10.2.0",

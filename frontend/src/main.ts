@@ -3,6 +3,9 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
 
+// 🔹 Estilos globales
+import 'animate.css'
+
 // 🔹 PrimeVue y estilos
 import PrimeVue from 'primevue/config'
 import 'primevue/resources/themes/saga-blue/theme.css'     // Tema principal
