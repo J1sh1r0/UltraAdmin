@@ -13,6 +13,10 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('✅ Conectado a MongoDB'))
   .catch(err => console.error('❌ Error de conexión a MongoDB:', err))
 
+// Rutas de autenticación de administrador
+const adminAuthRoutes = require('./routes/adminAuth')
+app.use('/api/admin', adminAuthRoutes)
+
 // Rutas de usuarios
 const usersRoutes = require('./routes/users')
 app.use('/api/users', usersRoutes)
@@ -24,4 +28,3 @@ app.use('/api/actions', actionsRoutes)
 app.listen(process.env.PORT, () => {
   console.log(`🚀 Backend corriendo en http://localhost:${process.env.PORT}`)
 })
-  
