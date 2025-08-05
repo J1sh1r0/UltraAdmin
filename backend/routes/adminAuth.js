@@ -1,22 +1,37 @@
+// backend/routes/adminAuth.js
 const express = require('express')
 const router = express.Router()
-const bcrypt = require('bcryptjs')
 const AdminUser = require('../models/AdminUser')
+const bcrypt = require('bcryptjs')
 
-// POST /api/admin/login
+// Ruta: POST /api/admin/login
 router.post('/login', async (req, res) => {
   const { correo, password } = req.body
+
   try {
     const user = await AdminUser.findOne({ correo })
-    if (!user) return res.status(401).json({ message: 'Usuario no encontrado' })
 
-    const passwordMatch = await bcrypt.compare(password, user.password)
-    if (!passwordMatch) return res.status(401).json({ message: 'Contraseña incorrecta' })
+    if (!user) {
+      return res.status(401).json({ mensaje: 'Correo no encontrado' })
+    }
 
-    // No usamos JWT por ahora, solo retorno básico
-    res.json({ message: 'Login exitoso', user: { id: user._id, nombre: user.nombre, correo: user.correo } })
-  } catch (err) {
-    res.status(500).json({ message: 'Error en el servidor' })
+    const passwordValido = await bcrypt.compare(password, user.password)
+
+    if (!passwordValido) {
+      return res.status(401).json({ mensaje: 'Contraseña incorrecta' })
+    }
+
+    res.status(200).json({
+      mensaje: 'Login exitoso',
+      usuario: {
+        id: user._id,
+        nombre: user.nombre,
+        correo: user.correo
+      }
+    })
+  } catch (error) {
+    console.error('Error en login:', error)
+    res.status(500).json({ mensaje: 'Error en el servidor' })
   }
 })
 

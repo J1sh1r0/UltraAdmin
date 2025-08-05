@@ -2,6 +2,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
+import { createPinia } from 'pinia'
 
 // 🔹 PrimeVue y estilos (⬅️ Importar primero estos estilos)
 import 'primevue/resources/themes/saga-blue/theme.css'     // Tema principal
@@ -28,6 +29,7 @@ import Password from 'primevue/password'
 
 const app = createApp(App)
 
+app.use(createPinia())
 app.use(router)
 app.use(PrimeVue)
 
