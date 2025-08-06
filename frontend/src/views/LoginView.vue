@@ -1,13 +1,14 @@
 <template>
-  <div class="login-container animate__animated animate__fadeInDown">
-    <div class="login-card">
+  <div class="login-container animate__animated animate__fadeIn">
+    <div class="login-card animate__animated animate__zoomIn">
       <div class="text-center mb-6">
         <img src="@/assets/Logo.jpg" alt="UltraLink" class="logo" />
-        <h2 class="title">Panel de Administración</h2>
+        <h2 class="title">Panel de Supervisión</h2>
         <p class="subtitle">Acceso exclusivo para personal autorizado</p>
       </div>
 
       <form @submit.prevent="handleLogin" class="space-y-5">
+        <!-- Correo -->
         <div class="input-group">
           <label class="form-label" for="correo">Correo electrónico</label>
           <div class="input-wrapper">
@@ -22,6 +23,7 @@
           </div>
         </div>
 
+        <!-- Contraseña -->
         <div class="input-group">
           <label class="form-label" for="password">Contraseña</label>
           <div class="input-wrapper">
@@ -38,6 +40,7 @@
           </div>
         </div>
 
+        <!-- Botón -->
         <Button
           type="submit"
           label="Ingresar"
@@ -48,6 +51,7 @@
         />
       </form>
 
+      <!-- Error -->
       <p
         v-if="error"
         class="text-red-500 text-sm mt-4 text-center animate__animated animate__shakeX"
@@ -71,7 +75,6 @@ const errorCampo = ref(false)
 const router = useRouter()
 
 onMounted(() => {
-  // Opcional: limpiar datos de sesión si entras desde logout
   localStorage.removeItem('adminUser')
   localStorage.removeItem('adminLogged')
 })
@@ -91,14 +94,12 @@ const handleLogin = async () => {
   try {
     const res = await axios.post('http://localhost:3000/api/admin/login', {
       correo: correo.value,
-      password: password.value,
+      password: password.value
     })
 
-    // Guardar sesión
     localStorage.setItem('adminUser', JSON.stringify(res.data.usuario))
     localStorage.setItem('adminLogged', 'true')
 
-    // Redirigir al dashboard
     router.push('/')
   } catch (err) {
     error.value = 'Credenciales inválidas'
@@ -109,25 +110,26 @@ const handleLogin = async () => {
 </script>
 
 <style scoped>
-/* Tu CSS se mantiene igual */
+@import 'animate.css';
+
 .login-container {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+  background: linear-gradient(to right, #e0f2fe, #f0f9ff);
   padding: 2rem;
 }
 
 .login-card {
-  backdrop-filter: blur(16px);
-  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.9);
   padding: 2.5rem 2rem;
   border-radius: 1.5rem;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
   width: 100%;
   max-width: 420px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(203, 213, 225, 0.3);
 }
 
 .logo {
@@ -139,7 +141,7 @@ const handleLogin = async () => {
 .title {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #1d4ed8;
+  color: #2563eb;
   margin-bottom: 0.25rem;
 }
 
@@ -193,9 +195,12 @@ const handleLogin = async () => {
   font-weight: 600;
   border-radius: 1.5rem;
   transition: all 0.3s ease;
+  background-color: #2563eb;
+  border: none;
 }
 
 .btn-ingresar:hover {
+  background-color: #1d4ed8;
   box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
 }
 </style>

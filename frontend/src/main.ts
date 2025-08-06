@@ -3,6 +3,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
 import { createPinia } from 'pinia'
+import Chart from 'primevue/chart'
 
 // 🔹 PrimeVue y estilos (⬅️ Importar primero estos estilos)
 import 'primevue/resources/themes/saga-blue/theme.css'     // Tema principal
@@ -43,5 +44,6 @@ app.component('Toolbar', Toolbar)
 app.component('Dialog', Dialog)
 app.component('InputText', InputText)
 app.component('Password', Password)
+app.component('Chart', Chart)
 
 app.mount('#app')
