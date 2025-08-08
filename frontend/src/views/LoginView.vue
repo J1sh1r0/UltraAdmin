@@ -117,37 +117,70 @@ const handleLogin = async () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(to right, #e0f2fe, #f0f9ff);
   padding: 2rem;
+  background: linear-gradient(-45deg, #e0f2fe, #f0f9ff, #dbeafe, #f8fafc);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .login-card {
-  backdrop-filter: blur(12px);
-  background-color: rgba(255, 255, 255, 0.9);
-  padding: 2.5rem 2rem;
-  border-radius: 1.5rem;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(15px);
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 3rem 2.5rem;
+  border-radius: 1.75rem;
+  box-shadow:
+    0 10px 15px rgba(0, 0, 0, 0.05),
+    0 15px 35px rgba(37, 99, 235, 0.1),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.4);
+  max-width: 440px;
   width: 100%;
-  max-width: 420px;
-  border: 1px solid rgba(203, 213, 225, 0.3);
+  border: 1px solid rgba(203, 213, 225, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, #93c5fd, transparent 60%);
+  opacity: 0.3;
+  z-index: 0;
 }
 
 .logo {
-  height: 54px;
+  height: 60px;
   object-fit: contain;
-  margin: 0 auto 1rem auto;
+  margin: 0 auto 1rem;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.15));
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
 }
 
 .title {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #2563eb;
-  margin-bottom: 0.25rem;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #1e40af;
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.5px;
 }
 
 .subtitle {
-  font-size: 0.875rem;
-  color: #6b7280;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 1.8rem;
 }
 
 .input-group {
@@ -155,52 +188,89 @@ const handleLogin = async () => {
   flex-direction: column;
 }
 
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.3rem;
+  position: relative;
+  z-index: 2;
+}
+
 .input-wrapper {
   position: relative;
+  z-index: 2;
 }
 
 .icon {
   position: absolute;
-  left: 0.75rem;
+  left: 0.9rem;
   top: 50%;
   transform: translateY(-50%);
-  color: #6b7280;
-  font-size: 1rem;
+  color: #94a3b8;
+  font-size: 1.1rem;
   z-index: 10;
 }
 
 .input-field {
   width: 100%;
   padding-left: 2.5rem !important;
-  border-radius: 3.5rem;
+  padding-right: 1rem;
+  height: 2.8rem;
+  border-radius: 9999px;
   border: 1px solid #cbd5e1;
-  transition: border-color 0.2s ease;
+  background-color: #f1f5f9;
+  transition: all 0.3s ease;
 }
 
 .input-field:focus {
   border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+  background-color: #fff;
 }
 
-.form-label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #374151;
-  margin-bottom: 0.25rem;
+.p-password input.input-field {
+  padding-left: 2.5rem !important;
 }
 
 .btn-ingresar {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.85rem;
   font-weight: 600;
-  border-radius: 1.5rem;
-  transition: all 0.3s ease;
+  border-radius: 9999px;
   background-color: #2563eb;
   border: none;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  z-index: 2;
+}
+
+.btn-ingresar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.15), transparent 70%);
+  transform: scale(0);
+  transition: transform 0.3s ease;
+  border-radius: inherit;
 }
 
 .btn-ingresar:hover {
   background-color: #1d4ed8;
-  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 12px 25px rgba(37, 99, 235, 0.25);
+}
+
+.btn-ingresar:active::after {
+  transform: scale(3);
+}
+
+.text-red-500 {
+  color: #dc2626;
+  font-weight: 500;
+  z-index: 2;
 }
 </style>

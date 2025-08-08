@@ -23,6 +23,12 @@ const routes = [
         component: AccionView,
         meta: { requiresAuth: true },
       },
+      {
+        path: 'mapa',
+        name: 'Mapa',
+        component: () => import('@/views/MapaView.vue'),
+        meta: { requiresAuth: true },
+      },
       // {
       //   path: '/test',
       //   name: 'Test',

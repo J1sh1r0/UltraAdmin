@@ -4,6 +4,7 @@ import App from './App.vue'
 import router from './router'
 import { createPinia } from 'pinia'
 import Chart from 'primevue/chart'
+import 'leaflet/dist/leaflet.css'
 
 // 🔹 PrimeVue y estilos (⬅️ Importar primero estos estilos)
 import 'primevue/resources/themes/saga-blue/theme.css'     // Tema principal
