@@ -2,10 +2,7 @@
 <template>
   <div class="layout-container">
     <!-- Sidebar -->
-    <aside
-      class="sidebar shadow-3 animate__animated animate__fadeInLeft"
-      :class="{ collapsed: sidebarColapsada }"
-    >
+    <aside class="sidebar shadow-3 animate__animated animate__fadeInLeft" :class="{ collapsed: sidebarColapsada }">
       <div class="sidebar-top">
         <button class="hamburger" type="button" @click="toggleSidebar" :aria-expanded="!sidebarColapsada">
           <i class="pi" :class="sidebarColapsada ? 'pi-angle-right' : 'pi-bars'"></i>
@@ -13,13 +10,15 @@
 
         <img src="@/assets/Logo.jpg" alt="UltraLink" class="logo" />
 
+        <!-- Sidebar -->
         <nav class="menu">
-          <RouterLink to="/" class="menu-item" active-class="active-link">
+          <RouterLink to="/" class="menu-item" exact-active-class="active-link">
             <i class="pi pi-home" />
             <span>Dashboard</span>
             <b class="active-indicator"></b>
           </RouterLink>
 
+          <!-- Estos pueden seguir con "active-class" normal -->
           <RouterLink to="/acciones" class="menu-item" active-class="active-link">
             <i class="pi pi-list" />
             <span>Acciones</span>
@@ -35,13 +34,7 @@
       </div>
 
       <div class="sidebar-bottom">
-        <Button
-          label="Cerrar sesión"
-          icon="pi pi-sign-out"
-          class="logout-btn"
-          severity="danger"
-          @click="logout"
-        />
+        <Button label="Cerrar sesión" icon="pi pi-sign-out" class="logout-btn" severity="danger" @click="logout" />
       </div>
     </aside>
 
@@ -51,14 +44,8 @@
     </main>
 
     <!-- Botón flotante para modo oscuro/claro -->
-    <Button
-      class="theme-toggle"
-      severity="secondary"
-      rounded
-      @click="toggleModoOscuro"
-      :icon="modoOscuro ? 'pi pi-sun' : 'pi pi-moon'"
-      :label="modoOscuro ? 'Modo Claro' : 'Modo Oscuro'"
-    />
+    <Button class="theme-toggle" severity="secondary" rounded @click="toggleModoOscuro"
+      :icon="modoOscuro ? 'pi pi-sun' : 'pi pi-moon'" :label="modoOscuro ? 'Modo Claro' : 'Modo Oscuro'" />
   </div>
 </template>
 
@@ -130,8 +117,8 @@ const toggleSidebar = () => {
   display: flex;
   min-height: 100vh;
   background:
-    radial-gradient(1800px 600px at -10% -20%, rgba(59,130,246,0.08), transparent 60%),
-    radial-gradient(1400px 500px at 110% 120%, rgba(99,102,241,0.08), transparent 60%),
+    radial-gradient(1800px 600px at -10% -20%, rgba(59, 130, 246, 0.08), transparent 60%),
+    radial-gradient(1400px 500px at 110% 120%, rgba(99, 102, 241, 0.08), transparent 60%),
     var(--bg-color);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -176,7 +163,11 @@ const toggleSidebar = () => {
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
-.hamburger:hover { background: rgba(59,130,246,0.12); transform: translateX(2px); }
+
+.hamburger:hover {
+  background: rgba(59, 130, 246, 0.12);
+  transform: translateX(2px);
+}
 
 .logo {
   display: block;
@@ -184,9 +175,10 @@ const toggleSidebar = () => {
   height: 48px;
   margin: 0.2rem auto 1.6rem auto;
   object-fit: contain;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.12));
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
   transition: transform 0.25s ease;
 }
+
 .sidebar.collapsed .logo {
   max-width: 40px;
   height: 40px;
@@ -214,14 +206,24 @@ const toggleSidebar = () => {
   transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
   isolation: isolate;
 }
-.menu-item i { font-size: 1.05rem; opacity: 0.9; }
-.menu-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.menu-item i {
+  font-size: 1.05rem;
+  opacity: 0.9;
+}
+
+.menu-item span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 .sidebar.collapsed .menu-item {
   grid-template-columns: 1fr;
   place-items: center;
   padding: 0.7rem 0.5rem;
 }
+
 .sidebar.collapsed .menu-item span {
   display: none;
 }
@@ -250,14 +252,19 @@ const toggleSidebar = () => {
   background: linear-gradient(180deg, #60a5fa, #2563eb);
   opacity: 0;
   transition: opacity 0.2s ease, height 0.2s ease;
-  box-shadow: 0 0 12px rgba(59,130,246,0.45);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
 }
-.menu-item.active-link .active-indicator { opacity: 1; height: 70%; }
+
+.menu-item.active-link .active-indicator {
+  opacity: 1;
+  height: 70%;
+}
 
 .sidebar-bottom {
   padding: 1rem;
   border-top: 1px solid rgba(148, 163, 184, 0.25);
 }
+
 .logout-btn {
   width: 100%;
   border-radius: 999px;
@@ -266,7 +273,10 @@ const toggleSidebar = () => {
   box-shadow: 0 10px 18px rgba(239, 68, 68, 0.2);
   transition: transform 0.15s ease;
 }
-.logout-btn:active { transform: translateY(1px); }
+
+.logout-btn:active {
+  transform: translateY(1px);
+}
 
 /* ========== CONTENIDO PRINCIPAL ========== */
 .main-content {
@@ -274,17 +284,23 @@ const toggleSidebar = () => {
   padding: 2rem 2.5rem;
   overflow-y: auto;
   scroll-behavior: smooth;
-  background: radial-gradient(800px 300px at 60% 0%, rgba(59,130,246,0.08), transparent 60%) var(--content-bg);
+  background: radial-gradient(800px 300px at 60% 0%, rgba(59, 130, 246, 0.08), transparent 60%) var(--content-bg);
   color: var(--text-color);
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-.main-content::-webkit-scrollbar { width: 8px; }
+.main-content::-webkit-scrollbar {
+  width: 8px;
+}
+
 .main-content::-webkit-scrollbar-thumb {
   background-color: rgba(0, 0, 0, 0.15);
   border-radius: 6px;
 }
-:global(.dark-mode) .main-content::-webkit-scrollbar-thumb { background-color: rgba(255,255,255,0.18); }
+
+:global(.dark-mode) .main-content::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+}
 
 /* ========== BOTÓN TEMA ========== */
 .theme-toggle {
@@ -312,8 +328,11 @@ const toggleSidebar = () => {
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 1024px) {
-  .main-content { padding: 1.2rem 1.25rem; }
+  .main-content {
+    padding: 1.2rem 1.25rem;
+  }
 }
+
 @media (max-width: 768px) {
   .theme-toggle {
     bottom: 1rem;

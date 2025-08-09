@@ -1,3 +1,4 @@
+<!-- frontend/src/views/MapaView.vue -->
 <template>
   <div class="mapa-container animate__animated animate__fadeIn">
     <h1 class="mapa-title">
@@ -6,10 +7,17 @@
 
     <Card class="glass-card">
       <template #content>
-        <l-map style="height: 550px; width: 100%; border-radius: 1rem; overflow: hidden" :zoom="13"
-          :center="[16.75, -93.1]">
+        <l-map
+          style="height: 550px; width: 100%; border-radius: 1rem; overflow: hidden"
+          :zoom="13"
+          :center="[27.4763, -99.5164]"
+        >
           <l-tile-layer url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png" />
-          <l-marker v-for="(accion, i) in accionesConUbicacion" :key="i" :lat-lng="[accion.lat, accion.lng]">
+          <l-marker
+            v-for="(accion, i) in accionesConUbicacion"
+            :key="i"
+            :lat-lng="[accion.lat, accion.lng]"
+          >
             <l-popup>
               <div class="popup-content">
                 <strong>{{ accion.tecnico }}</strong><br />
@@ -50,6 +58,12 @@ type AccionConUbicacion = {
   lng: number
 }
 
+// 📍 Centro: Nuevo Laredo, Tamaulipas
+const NL_CENTER = { lat: 27.4763, lng: -99.5164 }
+
+// Pequeña variación para simular puntos cercanos (~2 km máx.)
+const jitter = (range = 0.02) => (Math.random() * 2 - 1) * range
+
 const accionesConUbicacion = ref<AccionConUbicacion[]>([])
 
 const obtenerAcciones = async () => {
@@ -59,9 +73,9 @@ const obtenerAcciones = async () => {
       tecnico: accion.tecnico,
       tipo: accion.tipo,
       fecha: accion.fecha,
-      // 📍 Coordenadas simuladas por ahora
-      lat: 16.75 + Math.random() * 0.02,
-      lng: -93.1 + Math.random() * 0.02
+      // 📍 Coordenadas simuladas alrededor de Nuevo Laredo
+      lat: NL_CENTER.lat + jitter(0.02),
+      lng: NL_CENTER.lng + jitter(0.02)
     }))
   } catch (error) {
     console.error('Error al obtener acciones para el mapa:', error)
