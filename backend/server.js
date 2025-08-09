@@ -1,3 +1,4 @@
+// backend/server.js
 const express = require('express')
 const mongoose = require('mongoose')
 const cors = require('cors')
@@ -16,6 +17,10 @@ mongoose.connect(process.env.MONGO_URI)
 // Rutas de autenticación de administrador
 const adminAuthRoutes = require('./routes/adminAuth')
 app.use('/api/admin', adminAuthRoutes)
+
+// Rutas de comentarios de evidencia
+const evidenceCommentsRoutes = require('./routes/evidenceComments')
+app.use('/api/evidence-comments', evidenceCommentsRoutes)
 
 // Rutas de usuarios
 const usersRoutes = require('./routes/users')
