@@ -63,12 +63,14 @@
 </template>
 
 <script setup lang="ts">
+// Importaciones
 import { ref, watch, computed } from 'vue'
 import axios from 'axios'
 import Dialog from 'primevue/dialog'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 
+// Tipos
 type Comment = {
   _id: string
   actionId: string
@@ -79,27 +81,32 @@ type Comment = {
   createdAt: string | Date
 }
 
+// Props
 const props = defineProps<{
   modelValue: boolean
   actionId: string
   imageUrl: string
 }>()
 
+// Emits
 const emit = defineEmits<{
   (e: 'update:modelValue', v: boolean): void
   (e: 'comment-added', imageUrl: string): void
 }>()
 
+// Estado local
 const visibleLocal = computed({
   get: () => props.modelValue,
   set: (v: boolean) => emit('update:modelValue', v),
 })
 
+// Comentarios y estados
 const comments = ref<Comment[]>([])
 const loading = ref(false)
 const posting = ref(false)
 const newComment = ref('')
 
+// Cargar comentarios al abrir el diálogo
 const loadComments = async () => {
   if (!props.actionId) return
   loading.value = true
@@ -114,6 +121,7 @@ const loadComments = async () => {
   }
 }
 
+// Publicar un nuevo comentario
 const postComment = async () => {
   const text = newComment.value.trim()
   if (!text || posting.value) return
@@ -138,20 +146,22 @@ const postComment = async () => {
     posting.value = false
   }
 }
-
+// Formatear fecha
 const formatDate = (v: string | Date) =>
   new Date(v).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' })
-
+// Observadores
 watch(() => props.modelValue, (open) => { if (open) loadComments() })
 watch(() => props.imageUrl, () => { if (visibleLocal.value) loadComments() })
 </script>
 
 <style scoped>
+/*  Evidence Viewer Styles */
 .viewer-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 1rem;
 }
+/* Responsive adjustments */
 .image-side {
   background: #0b1220;
   border-radius: 12px;
@@ -159,12 +169,14 @@ watch(() => props.imageUrl, () => { if (visibleLocal.value) loadComments() })
   place-items: center;
   overflow: hidden;
 }
+/* Large image */
 .big-image {
   width: 100%;
   height: 70vh;
   object-fit: contain;
   background: #0b1220;
 }
+/* Comments side */
 .comments-side {
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -174,6 +186,7 @@ watch(() => props.imageUrl, () => { if (visibleLocal.value) loadComments() })
   padding: 0.75rem;
   gap: 0.6rem;
 }
+/* Comments header */
 .comments-header { display: flex; align-items: baseline; justify-content: space-between; }
 .comments-list { overflow: auto; padding-right: .25rem; }
 .comment-item { padding: .5rem .25rem; border-bottom: 1px dashed rgba(148,163,184,.35); }
