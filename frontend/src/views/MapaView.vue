@@ -153,6 +153,7 @@ onMounted(() => {
   padding: 1px;
   background: linear-gradient(135deg, rgba(14, 165, 233, .35), rgba(59, 130, 246, .25), rgba(16, 185, 129, .2));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;

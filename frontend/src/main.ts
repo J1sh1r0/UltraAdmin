@@ -28,6 +28,9 @@ import Toolbar from 'primevue/toolbar'
 import Dialog from 'primevue/dialog'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
+import ToastService from 'primevue/toastservice'
+
+
 
 const app = createApp(App)
 
@@ -46,5 +49,6 @@ app.component('Dialog', Dialog)
 app.component('InputText', InputText)
 app.component('Password', Password)
 app.component('Chart', Chart)
+app.use(ToastService)
 
 app.mount('#app')

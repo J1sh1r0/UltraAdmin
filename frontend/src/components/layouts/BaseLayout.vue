@@ -13,14 +13,13 @@
         <!-- Sidebar -->
         <nav class="menu">
           <RouterLink to="/" class="menu-item" exact-active-class="active-link">
-            <i class="pi pi-home" />
+            <i class="pi pi-home"></i>
             <span>Dashboard</span>
             <b class="active-indicator"></b>
           </RouterLink>
 
-          <!-- Estos pueden seguir con "active-class" normal -->
           <RouterLink to="/acciones" class="menu-item" active-class="active-link">
-            <i class="pi pi-list" />
+            <i class="pi pi-list"></i>
             <span>Acciones</span>
             <b class="active-indicator"></b>
           </RouterLink>
@@ -30,7 +29,14 @@
             <span>Mapa</span>
             <b class="active-indicator"></b>
           </RouterLink>
+
+          <RouterLink to="/calidad" class="menu-item" active-class="active-link">
+            <i class="pi pi-star"></i>
+            <span>Calidad</span>
+            <b class="active-indicator"></b>
+          </RouterLink>
         </nav>
+
       </div>
 
       <div class="sidebar-bottom">
